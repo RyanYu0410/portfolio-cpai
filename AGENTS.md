@@ -11,7 +11,7 @@ This repository contains a worked example for Creative Practice with AI. Read [R
 
 ## Adapt the template
 
-- Keep one page per assignment and a distinct final project page. Use each assignment folder for its `BRIEF.md`, `PROCESS.md`, and approved deliverables. Credit public references and third-party assets. Keep classmates’ work, private files and credentials outside the site and the ZIPs.
+- Keep one page per assignment and a distinct final project page. Use each numbered folder in `assignments/` for its `BRIEF.md`, `PROCESS.md`, and approved deliverables. Credit public references and third-party assets. Keep classmates’ work, private files and credentials outside the site and the ZIPs.
 - Update `PROJECTS` and related rendering logic in `portfolio/build.py`. Edit styles in `portfolio/styles.css`. The HTML pages and `portfolio/deliverables/` come from the builder.
 - Keep links relative and demos runnable from the repository copy. Include accessible cover descriptions and clear playback or interaction instructions.
 

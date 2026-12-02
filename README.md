@@ -14,14 +14,16 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Make it yours
 
+The project sources and deliverables live in [assignments/](assignments/). The site builder, styles, and generated pages and ZIPs live in [portfolio/](portfolio/).
+
 | Folder | Worked example |
 | --- | --- |
-| `01-essay/` | **Text** · *Keep the Override* |
-| `02-code/` | **Code** · *Room Tone*, an interactive spectral gate |
-| `03-image/` | **Image** · *The Missing Print* |
-| `04-video/` | **Video** · *The Shape of a Delay*, a procedural film |
-| `05-world/` | **World** · *Village in Washes*, a Three.js splat scene |
-| `06-final/` | **Final** · *Index of Small Sounds*, an interactive listening walk |
+| [01-essay/](assignments/01-essay/) | **Text** · *Keep the Override* |
+| [02-code/](assignments/02-code/) | **Code** · *Room Tone*, an interactive spectral gate |
+| [03-image/](assignments/03-image/) | **Image** · *The Missing Print* |
+| [04-video/](assignments/04-video/) | **Video** · *The Shape of a Delay*, a procedural film |
+| [05-world/](assignments/05-world/) | **World** · *Village in Washes*, a Three.js splat scene |
+| [06-final/](assignments/06-final/) | **Final** · *Index of Small Sounds*, an interactive listening walk |
 
 1. Make a private inventory. List each assignment and the final, what you have, what you can share, its credits, and what is missing. Use your syllabus, your own review notes, and your original files.
 2. Replace the example files with your own work. Keep the assignment requirements in `BRIEF.md` and write your decisions, process, and AI contributions in `PROCESS.md`. Credit any public references or third-party assets you use. Keep private material and raw archives outside the numbered folders. The builder includes the files in each folder in its downloadable ZIP.
@@ -36,7 +38,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 5. Check the gallery and each project at desktop and phone widths. Test video, demos, copy buttons, and downloads. Inspect the contents of your ZIPs before sharing.
 
-The Text example reads `01-essay/essay.txt`. Put the title on the first line and separate the body paragraphs with blank lines. Its typographic cover is defined in `card()`. The Video and Final pages use local MP4s. If you change their filenames or display formats, update `art()` as well as the download links. Standalone demo pages are linked from their own project pages. The World demo uses WebGL 2 and includes a still fallback.
+The Text example reads `assignments/01-essay/essay.txt`. Put the title on the first line and separate the body paragraphs with blank lines. Its typographic cover is defined in `card()`. The Video and Final pages use local MP4s. If you change their filenames or display formats, update `art()` as well as the download links. Standalone demo pages are linked from their own project pages. The World demo uses WebGL 2 and includes a still fallback.
 
 The build assembles the website and packages the supplied media. For work on the demos themselves, see their assignment folders. The A04 film renderer uses Pillow and FFmpeg and supports custom font paths through `FILM_FONT_BOLD`, `FILM_FONT_MONO`, and `FILM_FONT_REGULAR`. The A05 Three.js bundle is checked in, with rebuild steps in its README.
 

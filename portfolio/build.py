@@ -6,7 +6,7 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile
 
 SITE = Path(__file__).resolve().parent
-ROOT = SITE.parent
+ASSIGNMENTS = SITE.parent / "assignments"
 ARCHIVE_PREFIX = "dda500-simstudent"
 TOKEN = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`')
 
@@ -113,7 +113,7 @@ def shell(title, content, project=None):
 <h3>Build it by hand</h3>
 <ol><li>Copy the template repository. The gallery download contains the assignment deliverables. The page builder lives separately in <code>portfolio/build.py</code>.</li>
 <li>Compare your syllabus and your own Miro review frames with your files. In private notes, list each assignment, its original file, credits, and anything missing.</li>
-<li>Replace the examples in the numbered folders with your approved work. Keep each brief in <code>BRIEF.md</code> and write your decisions and AI contributions in <code>PROCESS.md</code>. Keep a separate folder for the final.</li>
+<li>Replace the examples in <code>assignments/</code> with your approved work. Keep each brief in <code>BRIEF.md</code> and write your decisions and AI contributions in <code>PROCESS.md</code>. Keep a separate folder for the final.</li>
 <li>Update the titles, covers, alt text and file links in <code>portfolio/build.py</code>. From the project root, run <code>python3 portfolio/build.py</code> and open <code>portfolio/index.html</code>. Check the cards, demos and downloads on desktop and phone.</li></ol>
 <p>The builder includes the contents of each numbered folder in its ZIP. Keep private files, classmates’ work and raw archives outside those folders. Retain source credits for any Médiathèque placeholders you reuse.</p>
 </div>
@@ -122,7 +122,7 @@ def shell(title, content, project=None):
 """
 
 def media(project, name):
-    return f"../{project.folder}/{name}"
+    return f"../{ASSIGNMENTS.name}/{project.folder}/{name}"
 
 def thumbnails(current):
     links = []
@@ -136,7 +136,7 @@ def thumbnails(current):
 
 def art(project):
     if project.slug == "essay":
-        paragraphs = (ROOT / project.folder / "essay.txt").read_text().strip().split("\n\n")[1:]
+        paragraphs = (ASSIGNMENTS / project.folder / "essay.txt").read_text().strip().split("\n\n")[1:]
         return '<article class="prose" aria-label="Essay">' + "".join(f"<p>{escape(p)}</p>" for p in paragraphs) + "</article>"
     if project.slug in {"video", "final"}:
         video = "the-shape-of-a-delay.mp4" if project.slug == "video" else "walkthrough.mp4"
@@ -152,11 +152,11 @@ def package(name, projects):
     archive.parent.mkdir(exist_ok=True)
     with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=5) as bundle:
         for project in projects:
-            folder = ROOT / project.folder
+            folder = ASSIGNMENTS / project.folder
             for source in sorted(folder.rglob("*")):
                 relative = source.relative_to(folder)
                 if source.is_file() and not any(part.startswith(".") or part == "__pycache__" for part in relative.parts):
-                    bundle.write(source, source.relative_to(ROOT))
+                    bundle.write(source, source.relative_to(ASSIGNMENTS))
     return archive.relative_to(SITE).as_posix()
 
 def copy_heading(title, source):
@@ -168,7 +168,7 @@ def copy_heading(title, source):
 </div>"""
 
 def detail(project, archive):
-    folder = ROOT / project.folder
+    folder = ASSIGNMENTS / project.folder
     brief = (folder / "BRIEF.md").read_text()
     brief_body = brief.split("\n\n", 1)[1]
     process = (folder / "PROCESS.md").read_text()
