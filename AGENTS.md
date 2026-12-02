@@ -17,6 +17,11 @@ This repository contains a worked example for Creative Practice with AI. Read [R
 
 ## Check the result
 
-- Run `python3 portfolio/build.py` from the repository root.
+- Run `python3 portfolio/build.py` and `python3 scripts/check_portfolio.py` from the repository root.
 - Preview the gallery and project pages on desktop and phone. Follow a direct project URL, try the relevant demos and videos, and test the Markdown copy controls and ZIP downloads. Check under a repository subpath if the site will be hosted that way.
 - Inspect the files included in each archive and report missing material and any checks you could not run. Publish or change sharing only at the student's request.
+
+## Deploy or transfer the site
+
+- For an authorized GitHub Pages deployment, set **Settings → Pages → Source** to **GitHub Actions** and use [the checked-in workflow](.github/workflows/pages.yml). A push to `main` on a Pages-enabled copy deploys automatically if validation passes. Check the run and verify the public URL.
+- For another static host, use the staging commands in [Move to another static host](README.md#move-to-another-static-host). Upload the staged files to the student's chosen host and confirm the destination URL, deep links, media, and downloads.

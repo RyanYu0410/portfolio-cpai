@@ -45,3 +45,32 @@ The build assembles the website and packages the supplied media. For work on the
 ## Use an agent
 
 Open your copy in an agent and point it to [AGENTS.md](AGENTS.md). Give it the course checklist, the location of your own archive, and links to your own review frames if they help identify files. Ask it to inventory the work and flag missing items before changing the site. Share only material you have permission to use.
+
+## Deploy with GitHub Pages
+
+The worked example is [published on GitHub Pages](https://languel.github.io/portfolio-cpai/).
+
+1. In your own repository, open **Settings → Pages** and choose **GitHub Actions** as the source under **Build and deployment**.
+2. From the repository root, run the build and checks. Review the source folders and the generated ZIPs before committing and pushing to `main`.
+
+   ```sh
+   python3 portfolio/build.py
+   python3 scripts/check_portfolio.py
+   ```
+
+3. Open **Actions → Check and deploy portfolio**. The workflow checks local links and ZIP contents, then publishes the fresh build if those checks pass.
+4. Open the URL in **Settings → Pages**. Check the gallery, a direct project URL, and a download from the public site. Repeat after renaming your repository or changing its domain. [GitHub Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Move to another static host
+
+Commit your final changes, then make a clean copy of the files needed by the site. Run these commands from the repository root with Git and Python 3 installed.
+
+```sh
+site="$(mktemp -d)"
+git archive HEAD index.html portfolio assignments | tar -x --exclude=portfolio/deliverables -C "$site"
+python3 "$site/portfolio/build.py"
+python3 scripts/check_portfolio.py "$site"
+printf 'Upload the contents of %s\n' "$site"
+```
+
+Upload the **contents** of that directory to your provider’s public web root or to a single subfolder. Keep `index.html`, `portfolio/`, and `assignments/` side by side. Open the destination URL and check a direct project link, media playback, and a ZIP download. Use the hosting provider’s domain and HTTPS settings if you are moving a custom domain too.
