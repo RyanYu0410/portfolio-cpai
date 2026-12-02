@@ -1,0 +1,45 @@
+# Creative Practice with AI · Portfolio template
+
+A static semester portfolio for DDA500. This worked example includes five assignments and a final project. Codex played the simulated student and the AI collaborator. Use the layout and build process as a starting point for your own work.
+
+## Get a copy and preview it
+
+On GitHub, choose **Use this template** to start a repository of your own, or choose **Code → Download ZIP** and extract it. Open [portfolio/index.html](portfolio/index.html) from your local copy in a browser. The HTML, demo media, and download ZIPs are included.
+
+For a local HTTP preview, run this from the repository root and open [the gallery](http://localhost:8000/portfolio/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+## Make it yours
+
+| Folder | Worked example |
+| --- | --- |
+| `01-essay/` | **Text** · *Keep the Override* |
+| `02-code/` | **Code** · *Room Tone*, an interactive spectral gate |
+| `03-image/` | **Image** · *The Missing Print* |
+| `04-video/` | **Video** · *The Shape of a Delay*, a procedural film |
+| `05-world/` | **World** · *Village in Washes*, a Three.js splat scene |
+| `06-final/` | **Final** · *Index of Small Sounds*, an interactive listening walk |
+
+1. Make a private inventory. List each assignment and the final, what you have, what you can share, its credits, and what is missing. Use your syllabus, your own review notes, and your original files.
+2. Replace the example files with your own work. Keep the assignment requirements in `BRIEF.md` and write your decisions, process, and AI contributions in `PROCESS.md`. Credit any public references or third-party assets you use. Keep private material and raw archives outside the numbered folders. The builder includes the files in each folder in its downloadable ZIP.
+3. Edit `PROJECTS` in [portfolio/build.py](portfolio/build.py) for page titles, descriptions, covers, alt text, and file links. Set `ARCHIVE_PREFIX` to name your downloads. Set the gallery heading and About text in `shell()`, and the browser tab title in the gallery build call. Edit [portfolio/styles.css](portfolio/styles.css) to change the visual design.
+4. Rebuild from the repository root. The portfolio builder uses Python 3’s standard library. Commit the regenerated HTML and ZIPs with the source changes if you publish your copy.
+
+   ```sh
+   python3 portfolio/build.py
+   ```
+
+   If you change the archive prefix or remove or rename a project, also remove the obsolete generated pages and ZIPs.
+
+5. Check the gallery and each project at desktop and phone widths. Test video, demos, copy buttons, and downloads. Inspect the contents of your ZIPs before sharing.
+
+The Text example reads `01-essay/essay.txt`. Put the title on the first line and separate the body paragraphs with blank lines. Its typographic cover is defined in `card()`. The Video and Final pages use local MP4s. If you change their filenames or display formats, update `art()` as well as the download links. Standalone demo pages are linked from their own project pages. The World demo uses WebGL 2 and includes a still fallback.
+
+The build assembles the website and packages the supplied media. For work on the demos themselves, see their assignment folders. The A04 film renderer uses Pillow and FFmpeg and supports custom font paths through `FILM_FONT_BOLD`, `FILM_FONT_MONO`, and `FILM_FONT_REGULAR`. The A05 Three.js bundle is checked in, with rebuild steps in its README.
+
+## Use an agent
+
+Open your copy in an agent and point it to [AGENTS.md](AGENTS.md). Give it the course checklist, the location of your own archive, and links to your own review frames if they help identify files. Ask it to inventory the work and flag missing items before changing the site. Share only material you have permission to use.
