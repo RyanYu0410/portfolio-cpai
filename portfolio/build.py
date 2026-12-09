@@ -78,12 +78,7 @@ def markdown(text):
     return "\n".join(parts)
 
 def shell(title, content, project=None):
-    if project:
-        masthead_class = "masthead masthead--project"
-        nav = '<a class="home" href="index.html" aria-label="Portfolio home" title="Portfolio home">▦</a>\n' + thumbnails(project)
-    else:
-        masthead_class = "masthead"
-        nav = '<div class="intro"><h1>Haoran Yu</h1><span aria-hidden="true">•</span><p>Creative Practice with AI</p></div>'
+    nav = dock(project)
     copy_script = '<script src="copy.js" defer></script>' if project else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -93,7 +88,8 @@ def shell(title, content, project=None):
 <script src="theme.js"></script>
 {copy_script}
 <link rel="stylesheet" href="styles.css">
-<header class="{masthead_class}">
+<div class="grain" aria-hidden="true"></div>
+<header class="dock">
 {nav}
 <div class="tools"><button type="button" id="about" title="About this portfolio" aria-label="About this portfolio" aria-haspopup="dialog" aria-controls="guide">ⓘ</button><button type="button" id="theme" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button></div>
 </header>
@@ -116,15 +112,14 @@ def media(project, name):
         return name
     return f"../{ASSIGNMENTS.name}/{project.folder}/{name}"
 
-def thumbnails(current):
-    links = []
+def dock(current):
+    home = ' aria-current="page"' if current is None else ""
+    links = [f'<a class="dock-item" href="index.html"{home}>Home</a>']
     for project in PROJECTS:
-        label = escape(project.category, quote=True)
-        selected = ' aria-current="page"' if project.slug == current.slug else ""
-        cover = (f'<img src="{media(project, project.cover)}" alt="">' if project.cover
-                 else '<span class="project-thumb-text" aria-hidden="true">Text</span>')
-        links.append(f'<a class="project-thumb" href="{project.slug}.html" aria-label="{label}" title="{label}"{selected}>{cover}</a>')
-    return '<nav class="project-nav" aria-label="Projects">' + "".join(links) + "</nav>"
+        selected = ' aria-current="page"' if current and project.slug == current.slug else ""
+        label = project.category.split(":")[0]
+        links.append(f'<a class="dock-item" href="{project.slug}.html" title="{escape(project.category, quote=True)}"{selected}>{escape(label)}</a>')
+    return '<nav class="dock-nav" aria-label="Projects">' + "".join(links) + "</nav>"
 
 def art(project):
     if project.slug == "essay":
@@ -133,8 +128,9 @@ def art(project):
     return f'<figure class="art"><img src="{media(project, project.cover)}" alt="{escape(project.alt, quote=True)}"></figure>'
 
 def card(project):
-    cover = f'<img src="{media(project, project.cover)}" alt="" loading="lazy">' if project.cover else '<div class="cover-type" aria-hidden="true">Survival Beyond<br>Human Values</div>'
-    return f'<a class="card card--{project.slug}" href="{project.slug}.html">{cover}<div class="card-body"><h2>{project.category}</h2></div></a>'
+    cover = f'<img src="{media(project, project.cover)}" alt="" loading="lazy">' if project.cover else '<div class="cover-type" aria-hidden="true">“Our responsibility is not to control the future, but to remain open to one we cannot fully understand.”</div>'
+    return f"""<a class="card card--{project.slug}" href="{project.slug}.html">{cover}<div class="card-overlay">
+<span class="card-role">{escape(project.category)}</span><h2 class="card-title">{escape(project.title)}</h2><p class="card-outcome">{escape(project.description)}</p></div></a>"""
 
 def package(name, projects):
     archive = SITE / "deliverables" / f"{ARCHIVE_PREFIX}-{name}.zip"
@@ -168,7 +164,7 @@ def detail(project, archive):
     downloads = [("Deliverables ZIP", archive)] + [(label, media(project, target)) for label, target in project.extras]
     download_items = "".join(f'<li><a class="download" href="{target}"{"" if target.startswith("https://") else " download"}>{label}</a></li>' for label, target in downloads)
     return f"""
-<section class="hero"><div class="kicker">{project.category}</div><h1>{project.title}</h1><p class="summary">{project.description}</p></section>
+<section class="hero"><a class="back" href="index.html">← Back</a><h1>{project.title}</h1><p class="meta">{project.category}</p><p class="summary">{project.description}</p></section>
 <div class="detail">
 <div>{art(project)}{launch}
 <section class="downloads" aria-labelledby="downloads-title"><h2 id="downloads-title">Downloads</h2><ul>{download_items}</ul></section>
@@ -180,6 +176,7 @@ def detail(project, archive):
 archive = package("deliverables", PROJECTS)
 cards = "\n".join(card(project) for project in PROJECTS)
 landing = f"""
+<section class="home-hero"><p class="lede">Creative Practice with AI</p><p class="eyebrow">DDA500 · semester portfolio</p><h1 class="display">Haoran Yu</h1></section>
 <section id="works" class="grid" aria-label="Assignments and final project">{cards}</section>
 <footer class="gallery-footer"><a class="download" href="{archive}" download>Download deliverables archive</a></footer>
 """
